@@ -1,0 +1,7 @@
+#ifndef _MY_CONFIG_H_
+#define _MY_CONFIG_H_
+
+#define RES_DIR "@PROJECT_SOURCE_DIR@/res"
+#define OUT_DIR "@PROJECT_SOURCE_DIR@/out"
+
+#endif

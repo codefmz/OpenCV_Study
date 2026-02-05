@@ -126,6 +126,21 @@ TEST_F(coreT, cropResize)
     std::cout << "after resize usage : " << Utils::getCurrentRSSKB() << std::endl;
 }
 
+TEST_F(coreT, split)
+{
+    std::string filePath = std::string(RES_DIR) + "/core/4.jpg";
+    cv::Mat img = cv::imread(filePath);
+    std::vector<cv::Mat> splitMats;
+    cv::split(img, splitMats);
+
+    Utils::dumpMatCSV(img, std::string(OUT_DIR) + "/core/split_img.csv");
+    Utils::dumpMatCSV(splitMats[0], std::string(OUT_DIR) + "/core/split_blue.csv");
+    Utils::dumpMatCSV(splitMats[1], std::string(OUT_DIR) + "/core/split_green.csv");
+    Utils::dumpMatCSV(splitMats[2], std::string(OUT_DIR) + "/core/split_red.csv");
+
+    cv::Mat mergeMat = cv::merge(splitMats);
+}
+
 // TEST_F(coreTest, useMat)
 // {
 //     /**************** 显示创建 Mat 的七种方法 *******************/

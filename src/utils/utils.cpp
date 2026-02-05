@@ -22,3 +22,23 @@ size_t Utils::getCurrentRSSKB()
 
     return 0;
 }
+
+void Utils::dumpMatCSV(const cv::Mat &mat, const std::string &filename)
+{
+    std::ofstream ofs(filename);
+    if (!ofs) {
+        return;
+    }
+
+    for (int i = 0; i < mat.rows; ++i) {
+        for (int j = 0; j < mat.cols; ++j) {
+            if (mat.channels() == 1) {
+                ofs << "[" << (int)mat.at<uchar>(i,j) << "], ";
+            } else {
+                const cv::Vec3b& pix = mat.at<cv::Vec3b>(i, j);
+                ofs << "[" << (int)pix[0] << "," << (int)pix[1] << "," << (int)pix[2] << "], ";
+            }
+        }
+        ofs << std::endl;
+    }
+}

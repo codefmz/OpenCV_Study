@@ -31,14 +31,21 @@ void Utils::dumpMatCSV(const cv::Mat &mat, const std::string &filename)
     }
 
     for (int i = 0; i < mat.rows; ++i) {
-        for (int j = 0; j < mat.cols; ++j) {
-            if (mat.channels() == 1) {
-                ofs << "[" << (int)mat.at<uchar>(i,j) << "], ";
-            } else {
-                const cv::Vec3b& pix = mat.at<cv::Vec3b>(i, j);
-                ofs << "[" << (int)pix[0] << "," << (int)pix[1] << "," << (int)pix[2] << "], ";
+        const uchar *rowPtr = mat.ptr<uchar>(i);
+        for (int j =0; j < mat.cols; ++j) {
+            ofs << "[";
+            for (int c = 0; c < mat.channels(); ++c) {
+                ofs << (int)rowPtr[j * mat.channels() + c];
+                if (c < mat.channels() - 1) {
+                    ofs << ",";
+                }
+            }
+            ofs << "]";
+            if (j < mat.cols - 1) {
+                ofs << ", ";
             }
         }
+
         ofs << std::endl;
     }
 }
